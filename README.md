@@ -583,11 +583,11 @@ Las plantillas tienen extensión .html y se procesan con Mustache.
 - Eliminar las funciones y plantillas que ya no se usaban, actualizar la página de error para que funcione sin notice.html y unificar el formato de choices.js.
 
 **Commits más significativos:**
-1. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/ e8895e4b349273208ca0311fc8787671e7c8775b
-2. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/ fcdb2ebb60ecb5c059cf0c74890feba2374855cc
-3. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/ 78e4ceebf39a08a565c139ef521f0e4ede013149
-4. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/ 4e8447b7fc878448e8fde31234c0ff2db0bafd7c
-5. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/ 8eae1eda2d5f3a71959bdf613e81626e1c78a3a8
+1. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/e8895e4b349273208ca0311fc8787671e7c8775b
+2. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/fcdb2ebb60ecb5c059cf0c74890feba2374855cc
+3. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/78e4ceebf39a08a565c139ef521f0e4ede013149
+4. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/4e8447b7fc878448e8fde31234c0ff2db0bafd7c
+5. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/8eae1eda2d5f3a71959bdf613e81626e1c78a3a8
 
 **Ficheros en los que más he participado:**
 - practica3/views/image-field.html
