@@ -9,7 +9,8 @@
                         <div class="menu-heading-divider" aria-hidden="true"></div>
                     </div>
                     <div class="form-panel">
-                        <form class="plate-form" method="post" action="{{formAction}}" enctype="multipart/form-data">
+                        <form id="plate-form" class="plate-form" method="post" action="{{formAction}}" enctype="multipart/form-data">
+                            <input class="form-key" type="hidden" value="plate">
                             <div class="row g-3">
                                 <div class="col-12 col-md-8">
                                     {{#textFields}}{{>name-field}}{{/textFields}}

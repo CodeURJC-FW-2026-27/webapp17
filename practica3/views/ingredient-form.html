@@ -1,4 +1,5 @@
-<form class="ingredient-form" method="post" action="{{formAction}}" enctype="multipart/form-data">
+<form id="{{key}}-form" class="ingredient-form" method="post" action="{{formAction}}" enctype="multipart/form-data">
+    <input class="form-key" type="hidden" value="{{key}}">
     <div class="row g-3">
         <div class="col-12 col-md-6">
             {{#textFields}}{{>name-field}}{{/textFields}}

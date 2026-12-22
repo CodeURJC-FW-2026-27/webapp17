@@ -78,6 +78,7 @@ function showPlateForm(res, plate) {
     res.render('plate-form', {
         pageTitle: editing ? 'Editar plato' : 'Crear un plato',
         plate,
+        key: 'plate',
         textFields: { key: 'plate', item: plate, namePlaceholder: 'Ej.: Tempura Uramaki', descriptionRows: 5 },
         categoryFields,
         allergens: allergenFields(editing ? plate.allergens : []),
@@ -92,7 +93,8 @@ function ingredientForm(plate, ingredient) {
     const editing = !!ingredient;
     return {
         ingredient,
-        textFields: { key: 'ingredient', item: ingredient, namePlaceholder: 'Ej.: Aguacate', descriptionRows: 3 },
+        key: editing ? ingredient._id.toString() : 'ingredient',
+        textFields: { key: editing ? ingredient._id.toString() : 'ingredient', item: ingredient, namePlaceholder: 'Ej.: Aguacate', descriptionRows: 3 },
         formAction: editing ? ingredientUrl(ingredient) + '/edit' : plateUrl(plate) + '/ingredients/new',
         cancelUrl: editing ? plateUrl(plate) : '',
         imageUrl: editing ? ingredientUrl(ingredient) + '/image' : '',

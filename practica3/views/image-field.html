@@ -1,6 +1,11 @@
-<label class="form-label" for="item-image">Imagen</label>
-<input class="form-control" type="file" id="item-image" name="image"
+<label class="form-label" for="{{key}}-image">Imagen</label>
+<input type="file" id="{{key}}-image" class="form-control photo-picker" name="image"
        accept=".jpg,.jpeg,.png,.webp" {{#requireImage}}required{{/requireImage}}>
-{{#imageUrl}}
-<p class="form-text mb-0"><a href="{{imageUrl}}">Imagen actual</a>. Se conserva si no eliges otra.</p>
-{{/imageUrl}}
+<div class="invalid-feedback" id="{{key}}-image-error"></div>
+<p class="form-text mb-0">Elige una imagen o arrástrala al campo. JPG, PNG o WebP.</p>
+<input type="hidden" id="{{key}}-remove" name="removeImage" value="no">
+<input type="hidden" id="{{key}}-original" value="{{imageUrl}}">
+<div id="{{key}}-preview" class="photo-preview">
+    {{#imageUrl}}<img src="{{imageUrl}}" alt="Imagen actual">{{/imageUrl}}
+</div>
+<button type="button" class="btn secondary-button hidden" id="{{key}}-clear">Quitar imagen</button>
