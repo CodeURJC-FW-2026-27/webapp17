@@ -541,13 +541,26 @@ Las plantillas tienen extensión .html y se procesan con Mustache.
 
 ### Participación de Iñigo Pérez
 **Tareas realizadas:**
-- 
+- Envío de formularios mediante AJAX y FormData; validación antes del envío y visualización de errores debajo de cada campo; creación de ingredientes sin recargar la página y limpieza del formulario;
+- Transformación de las tarjetas de ingredientes en formularios de edición; precarga de sus valores; guardado mediante AJAX y actualización de la tarjeta sin recargar.
+- Sustitución de la paginación manual por carga automática al hacer scroll.
+- Comprobación de nombres mientras el usuario escribe; consulta al servidor para detectar duplicados; visualización de errores debajo del nombre; exclusión del elemento actual al comprobar duplicados durante la edición.
+- Crear viewData.js para preparar los enlaces y los datos que muestran las páginas y los formularios, y utilizar esas funciones desde router.js.
 
 **Commits más significativos:**
-1. 
+1. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/a9c00795ecffe5ca0deaf1d5a75594caa112f7ff
+2. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/b307086734a909e8da2edfdf7613c5cbbe1c45e1
+3. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/b47eba7d89e386a895867598ea820cca205faae6
+4. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/df2a164ffd08b5d7a6ab87d3d4146c6e79bc599e
+5. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/c128991d693cba4afb081f670c659c8485bcee6d
 
 **Ficheros en los que más he participado:**
--
+- practica3/public/js/forms.js
+- practica3/public/js/fields.js
+- practica3/public/js/menu.js
+- practica3/src/router.js
+- practica3/src/viewData.js
+
 
 ### Participación de Miguel Ángel
 **Tareas realizadas:**
