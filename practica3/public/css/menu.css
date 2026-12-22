@@ -388,11 +388,69 @@ a:focus-visible,
     scroll-margin-top: calc(var(--menu-navbar-height) + 1rem);
 }
 
-.menu-pagination {
-    margin-top: 1.5rem;
-}
-
 .allergen-name {
     display: inline-block;
     margin-right: 0.5rem;
+}
+
+/* Photos and form feedback */
+.photo-picker {
+    padding: 1.25rem 1rem;
+    border: 2px dashed var(--menu-border);
+    background-color: #fffdf8;
+    cursor: pointer;
+}
+
+.photo-preview img:not(.hidden) {
+    display: block;
+    margin: 0.75rem 0;
+    max-width: 100%;
+    max-height: 12rem;
+    border-radius: 0.375rem;
+}
+
+.empty-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--menu-pink);
+    color: var(--menu-muted);
+}
+
+.loading-panel {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1060;
+    padding: 0.75rem 1rem;
+    background-color: var(--menu-text);
+    color: white;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+}
+
+.spinner-border {
+    margin-right: 0.4rem;
+}
+
+.hidden {
+    display: none;
+}
+
+main, .modal-body {
+    overflow-wrap: anywhere;
+}
+
+.form-control, .form-select {
+    scroll-margin-top: calc(var(--menu-navbar-height) + 1rem);
+}
+
+@media (max-width: 380px) {
+    .restaurant-brand {
+        gap: 0.4rem;
+    }
+
+    .restaurant-tagline {
+        font-size: 0.55rem;
+    }
 }

@@ -1,8 +1,27 @@
-<footer class="site-footer">
+    <footer class="site-footer">
         <div class="container d-flex flex-wrap justify-content-between gap-2">
             <p class="mb-0"><span class="footer-name">Sakura Buffet</span> · Cocina para compartir</p>
             <p class="mb-0">Sushi · Entrantes · Platos calientes</p>
         </div>
     </footer>
+    <div id="loading" class="loading-panel hidden" role="status">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        Procesando…
+    </div>
+    <div class="modal" id="message-dialog" tabindex="-1" aria-labelledby="dialog-title">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="section-title mb-0" id="dialog-title"></h2>
+                </div>
+                <div class="modal-body" id="dialog-message"></div>
+                <div class="modal-footer">
+                    <button class="btn secondary-button" type="button" id="close-dialog" data-bs-dismiss="modal">Cerrar</button>
+                    <button class="btn search-button hidden" type="button" id="confirm-delete">Borrar plato</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/vendor/bootstrap/bootstrap.bundle.js"></script>
 </body>
 </html>
