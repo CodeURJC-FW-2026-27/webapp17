@@ -390,3 +390,8 @@ Las carpetas node_modules/, uploads/ y .local/ se generan durante la instalació
 
 ### Vídeo en Youtube
 https://youtu.be/EEe9aFpEv5A
+
+
+## Práctica 3 — Mejora de la experiencia del usuario con JavaScript
+
+### Vídeo en Youtube
