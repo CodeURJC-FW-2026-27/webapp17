@@ -530,13 +530,25 @@ Las plantillas tienen extensión .html y se procesan con Mustache.
 
 ### Participación de Zhiyang Ni
 **Tareas realizadas:**
-- 
+- Incorporación de un modal de confirmación antes de borrar un plato; posibilidad de cancelar; envío del borrado mediante AJAX y navegación a la página principal después de completarlo.
+- Permitir conservar, cambiar o quitar la imagen al editar un plato o ingrediente, borrando del servidor la imagen anterior cuando corresponda.
+- Añadir los cuadros de diálogo de Bootstrap, el indicador «Procesando…» y las funciones para enviar peticiones y mostrar errores. También adaptar el CSS para mostrar la previsualización de imágenes y el indicador de procesamiento.
+- Guardar las validaciones de nombre, descripción, precio y tiempo en un mismo archivo para usarlas en el navegador y en el servidor sin repetir código.	
+- Ampliación de los ejemplos de 12 a 18 platos para demostrar tres tandas del scroll infinito; incorporación de las imágenes asociadas.
 
 **Commits más significativos:**
-1. 
+1. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/a1d23e702d05c2fbd409f6cd6c19a87977e9b88a
+2. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/ad3a97aeb67b4c0f7e545a155130ed3313473d4e
+3. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/a84f6538c70987e1c9cb149701bc3bf558fdb1c9
+4. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/869b70ddfa17b7c35f106aad87b7c4f4981b13ec
+5. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/7d4bc71af2b70cc36f79dcd744c9e8c9ddadde6b
 
 **Ficheros en los que más he participado:**
-- 
+- practica3/public/js/forms.js
+- practica3/public/js/fields.js
+- practica3/public/js/requests.js
+- practica3/public/js/rules.js
+- practica3/data/menu.json
 
 
 ### Participación de Iñigo Pérez
