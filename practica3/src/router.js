@@ -2,6 +2,7 @@ import express from 'express';
 import multer from 'multer';
 import * as menu from './menuService.js';
 import * as view from './viewData.js';
+import { nameError } from '../public/js/rules.js';
 import { allergenFields, categories, categoryLabel } from './choices.js';
 import { validSearch, validateImage, validatePlate, validateText } from './validation.js';
 
@@ -285,3 +286,26 @@ router.post('/plates/:plateId/ingredients/:ingredientId/delete', async (req, res
         showError(res, 'No se ha podido completar el borrado del ingrediente.', backUrl, 500);
     }
 });
+
+async function checkName(req, res) {
+    try {
+        const message = nameError(req.body?.name);
+        if (message) {
+            return sendProblem(res, message);
+        }
+        const parent = req.params.plateId && await menu.findPlate(req.params.plateId);
+        if (req.params.plateId && !parent) {
+            return sendProblem(res, 'El plato ya no está disponible.');
+        }
+        if (await menu.isDuplicate(req.body.name, parent, req.body.currentId)) {
+            return res.json({ valid: false, message: 'Ya existe un elemento con ese nombre.' });
+        }
+        res.json({ valid: true });
+    } catch (error) {
+        console.error(error);
+        sendProblem(res, 'No se ha podido comprobar el nombre.');
+    }
+}
+
+router.post('/plates/check-name', checkName);
+router.post('/plates/:plateId/ingredients/check-name', checkName);

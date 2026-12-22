@@ -1,3 +1,4 @@
 <label class="form-label" for="{{key}}-description">Descripción</label>
 <textarea class="form-control" id="{{key}}-description" name="description"
-          rows="{{descriptionRows}}" required minlength="10" maxlength="500">{{item.description}}</textarea>
+          required minlength="10" rows="4" maxlength="500" placeholder="Entre 10 y 500 caracteres">{{item.description}}</textarea>
+<div class="invalid-feedback" id="{{key}}-description-error"></div>

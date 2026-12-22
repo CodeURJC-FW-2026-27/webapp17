@@ -1,5 +1,5 @@
 <label class="form-label" for="{{key}}-name">Nombre</label>
-<input class="form-control" id="{{key}}-name" name="name" type="text"
-       value="{{item.name}}" placeholder="{{namePlaceholder}}" required maxlength="80"
-       pattern="[A-ZÁÉÍÓÚÜÑ]([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .,'\(\)\-]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9.,'\(\)\-])?"
-       title="Empieza por mayúscula. Usa letras, números, espacios, guiones o paréntesis">
+<input class="form-control" id="{{key}}-name" name="name" required type="text"
+       value="{{item.name}}" maxlength="80" placeholder="Empieza por mayúscula">
+<div class="invalid-feedback" id="{{key}}-name-error"></div>
+<input type="hidden" id="{{key}}-current" value="{{item._id}}">
