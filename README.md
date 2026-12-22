@@ -527,5 +527,47 @@ Las plantillas tienen extensión .html y se procesan con Mustache.
 - **package-lock.json:** registra las versiones concretas de las dependencias.
 - **.gitignore:** excluye del repositorio las carpetas node_modules/ y uploads/.
 
+
+### Participación de Zhiyang Ni
+**Tareas realizadas:**
+- 
+
+**Commits más significativos:**
+1. 
+
+**Ficheros en los que más he participado:**
+- 
+
+
+### Participación de Iñigo Pérez
+**Tareas realizadas:**
+- 
+
+**Commits más significativos:**
+1. 
+
+**Ficheros en los que más he participado:**
+-
+
+### Participación de Miguel Ángel
+**Tareas realizadas:**
+- 
+
+**Commits más significativos:**
+1.
+
+**Ficheros en los que más he participado:**
+- 
+
+### Participación de Raúl Valor
+**Tareas realizadas:**
+- 
+
+**Commits más significativos:**
+1. 
+
+**Ficheros en los que más he participado:**
+-
+
 ### Vídeo en Youtube
 https://youtu.be/EMU2ni08Pfo?si=Pm2Yej85mvANdPt5
