@@ -1,0 +1,71 @@
+{{>header}}
+<main>
+    <section class="menu-section" aria-labelledby="menu-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="menu-heading mb-4">
+                        <h1 class="menu-title" id="menu-title">{{pageTitle}}</h1>
+                        <div class="menu-heading-divider" aria-hidden="true"></div>
+                    </div>
+                    <div class="form-panel">
+                        <form class="plate-form" method="post" action="{{formAction}}" enctype="multipart/form-data">
+                            <div class="row g-3">
+                                <div class="col-12 col-md-8">
+                                    {{#textFields}}{{>name-field}}{{/textFields}}
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label" for="plate-type">Tipo de plato</label>
+                                    <select class="form-select" id="plate-type" name="type" required>
+                                        <option value="" disabled {{#requireImage}}selected{{/requireImage}}>Selecciona un tipo</option>
+                                        {{#categoryFields}}
+                                        <option value="{{key}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                                        {{/categoryFields}}
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    {{#textFields}}{{>description-field}}{{/textFields}}
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label" for="plate-price">Precio (€)</label>
+                                    <input class="form-control" type="number" id="plate-price" name="price"
+                                           min="1" max="100" step="0.01" value="{{plate.price}}" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label" for="plate-preparation-time">Tiempo de preparación (minutos)</label>
+                                    <input class="form-control" type="number" id="plate-preparation-time" name="preparationTime"
+                                           min="0" max="60" step="1" value="{{plate.preparationTime}}" required>
+                                </div>
+                                <div class="col-12">
+                                    {{>image-field}}
+                                </div>
+                                <div class="col-12">
+                                    <fieldset class="allergen-fieldset">
+                                        <legend class="form-label">Alérgenos</legend>
+                                        <p class="form-text mt-0 mb-3">Marca los alérgenos declarados para el plato.</p>
+                                        <div class="row g-2">
+                                            {{#allergens}}
+                                            <div class="col-12 col-sm-6 col-lg-4">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="allergen-{{key}}"
+                                                           name="allergens" value="{{key}}" {{#checked}}checked{{/checked}}>
+                                                    <label class="form-check-label" for="allergen-{{key}}">{{label}}</label>
+                                                </div>
+                                            </div>
+                                            {{/allergens}}
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="col-12 d-flex justify-content-end gap-2">
+                                    <a class="btn secondary-button" href="{{cancelUrl}}">Cancelar</a>
+                                    <button class="btn search-button" type="submit">Guardar</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{{>footer}}

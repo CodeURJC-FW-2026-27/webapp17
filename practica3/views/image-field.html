@@ -1,0 +1,6 @@
+<label class="form-label" for="item-image">Imagen</label>
+<input class="form-control" type="file" id="item-image" name="image"
+       accept=".jpg,.jpeg,.png,.webp" {{#requireImage}}required{{/requireImage}}>
+{{#imageUrl}}
+<p class="form-text mb-0"><a href="{{imageUrl}}">Imagen actual</a>. Se conserva si no eliges otra.</p>
+{{/imageUrl}}

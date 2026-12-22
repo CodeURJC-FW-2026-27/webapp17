@@ -1,0 +1,17 @@
+<form class="ingredient-form" method="post" action="{{formAction}}" enctype="multipart/form-data">
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            {{#textFields}}{{>name-field}}{{/textFields}}
+        </div>
+        <div class="col-12 col-md-6">
+            {{>image-field}}
+        </div>
+        <div class="col-12">
+            {{#textFields}}{{>description-field}}{{/textFields}}
+        </div>
+        <div class="col-12 d-flex justify-content-end gap-2">
+            {{#cancelUrl}}<a class="btn secondary-button" href="{{cancelUrl}}">Cancelar</a>{{/cancelUrl}}
+            <button class="btn search-button" type="submit">{{saveLabel}}</button>
+        </div>
+    </div>
+</form>
