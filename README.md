@@ -575,24 +575,10 @@ Las plantillas tienen extensión .html y se procesan con Mustache.
 
 
 ### Participación de Miguel Ángel
-**Tareas realizadas:**
-- 
 
-**Commits más significativos:**
-1.
-
-**Ficheros en los que más he participado:**
-- 
 
 ### Participación de Raúl Valor
-**Tareas realizadas:**
-- 
 
-**Commits más significativos:**
-1. 
-
-**Ficheros en los que más he participado:**
--
 
 ### Vídeo en Youtube
 https://youtu.be/EMU2ni08Pfo?si=Pm2Yej85mvANdPt5
