@@ -103,3 +103,12 @@ for (const input of document.getElementsByClassName('form-key')) {
     prepareForm(input.value);
 }
 
+if (plateUrl) {
+    document.getElementById('delete-plate').addEventListener('click', () => {
+        showMessage('Se eliminarán el plato, sus ingredientes y sus imágenes. ¿Quieres continuar?', true);
+    });
+    document.getElementById('confirm-delete').addEventListener('click', () => {
+        dialog.hide();
+        deleteItem('plate');
+    });
+}

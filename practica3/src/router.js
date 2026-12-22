@@ -215,12 +215,12 @@ router.post('/plates/:plateId/delete', async (req, res) => {
     try {
         const plate = await menu.findPlate(req.params.plateId);
         if (!plate || !await menu.deletePlate(plate)) {
-            return showError(res, 'El plato solicitado no existe.', '/', 404);
+            return sendProblem(res, 'El plato ya no existe.');
         }
-        showConfirmation(res, 'El plato se ha borrado.', '/', 'Volver a la pagina principal');
+        res.json({ valid: true });
     } catch (error) {
         console.error(error);
-        showError(res, 'No se ha podido completar el borrado del plato.', '/', 500);
+        sendProblem(res, 'No se ha podido completar el borrado del plato.');
     }
 });
 
