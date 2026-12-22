@@ -1,0 +1,20 @@
+{{#menuPlates}}
+<div class="col-12 col-sm-6 col-lg-4">
+    <a class="plate-link d-block h-100" href="{{url}}" aria-label="Ver detalle de {{name}}">
+        <article class="plate-card h-100">
+            {{#hasImage}}<img class="plate-image" src="{{url}}/image" alt="{{name}}">{{/hasImage}}
+            {{^hasImage}}<div class="plate-image empty-photo">Sin imagen</div>{{/hasImage}}
+            <div class="plate-content">
+                <p class="plate-category">{{typeLabel}}</p>
+                <h2 class="plate-name">{{name}}</h2>
+                <p class="plate-description">{{description}}</p>
+                <div class="plate-summary d-flex justify-content-between align-items-center gap-2">
+                    <p class="plate-price">{{price}} €</p>
+                    <p class="plate-time">{{preparationTime}} min</p>
+                </div>
+            </div>
+        </article>
+    </a>
+</div>
+{{/menuPlates}}
+<input class="next-batch" type="hidden" value="{{nextUrl}}">

@@ -153,29 +153,3 @@ export async function removeImage(filename) {
         }
     }
 }
-
-export async function getPaginatedMenu(filter, pageNumber) {
-    // Count only matching IDs, then ask MongoDB for the six full documents.
-    let total = 0;
-    for await (const plateId of plates.find(filter).project({ _id: 1 })) {
-        total++;
-    }
-
-    let pageCount = 0;
-    for (let offset = 0; offset < total; offset += pageSize) {
-        pageCount++;
-    }
-
-    if (pageNumber > pageCount) {
-        pageNumber = pageCount || 1;
-    }
-
-    const menuPlates = await plates.find(filter)
-        .sort({ _id: 1 })
-        .skip((pageNumber - 1) * pageSize)
-        .limit(pageSize)
-        .toArray();
-
-    return { menuPlates, pageNumber, pageCount };
-}
-

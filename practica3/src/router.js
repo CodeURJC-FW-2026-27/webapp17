@@ -26,67 +26,42 @@ function ingredientUrl(ingredient) {
     return '/plates/' + ingredient.plateId + '/ingredients/' + ingredient._id;
 }
 
-function menuUrl(search, type, pageNumber) {
-    return '/?search=' + search + '&type=' + type + '&page=' + pageNumber + '#menu-grid';
-}
-
 router.use((req, res, next) => {
     res.locals.tools = view.menuTools('', '');
     next();
 });
 
-function pagination(search, type, current, pageCount) {
-    const pageLinks = [];
-    for (let number = 1; number <= pageCount; number++) {
-        pageLinks.push({ number, active: number === current, url: menuUrl(search, type, number) });
-    }
-    return {
-        showPages: pageCount > 1,
-        pageLinks,
-        previousUrl: current > 1 ? menuUrl(search, type, current - 1) : '',
-        nextUrl: current < pageCount ? menuUrl(search, type, current + 1) : ''
-    };
-}
-
-router.get('/', async (req, res) => {
+async function listPlates(req, res, pageNumber) {
     const search = req.query.search || '';
     const type = categoryLabel(req.query.type) ? req.query.type : '';
-    const page = req.query.page;
-    const pageNumber = typeof page === 'string' && /^[1-9]\d{0,7}$/.test(page) ? page * 1 : 1;
-
     if (!validSearch(search)) {
-        return showError(res, 'Usa letras, números, espacios o signos del nombre del plato (máximo 80 caracteres).', '/', 400);
+        return showError(res, 'Usa hasta 80 caracteres para buscar un plato.', '/', 400);
     }
 
-    const filter = {};
-    if (search) {
-        // Treat punctuation in a dish name as literal search text.
-        const upperSearch = search.toUpperCase();
-        let pattern = '';
-        for (let index = 0; index < upperSearch.length; index++) {
-            const character = upperSearch[index];
-            if (character === '(' || character === ')' || character === '.') {
-                pattern += '\\';
-            }
-            pattern += character;
-        }
-        filter.searchName = { $regex: pattern };
-    }
-    if (type) {
-        filter.type = type;
-    }
-
-    const result = await menu.getPaginatedMenu(filter, pageNumber);
+    const result = await menu.getMenuPage(search, type, pageNumber);
     const menuPlates = [];
     for (const plate of result.menuPlates) {
         menuPlates.push(view.plateForView(plate));
     }
-    res.render('index', {
+    const nextPage = result.hasMore ? pageNumber + 1 : 0;
+    const nextUrl = nextPage ? '/menu/' + nextPage + '?search=' + search + '&type=' + type : '';
+    res.render(pageNumber === 1 ? 'index' : 'plate-list', {
         pageTitle: 'Carta',
         menuPlates,
         tools: view.menuTools(search, type),
-        pages: pagination(search, type, result.pageNumber, result.pageCount)
+        nextUrl
     });
+}
+
+router.get('/', async (req, res) => {
+    await listPlates(req, res, 1);
+});
+
+router.get('/menu/:page', async (req, res) => {
+    if (!/^[1-9]\d{0,7}$/.test(req.params.page) || req.params.page < 2) {
+        return res.status(400).send('');
+    }
+    await listPlates(req, res, req.params.page * 1);
 });
 
 function showPlateForm(res, plate) {
