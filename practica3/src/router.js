@@ -1,6 +1,7 @@
 import express from 'express';
 import multer from 'multer';
 import * as menu from './menuService.js';
+import * as view from './viewData.js';
 import { allergenFields, categories, categoryLabel } from './choices.js';
 import { validSearch, validateImage, validatePlate, validateText } from './validation.js';
 
@@ -29,20 +30,8 @@ function menuUrl(search, type, pageNumber) {
     return '/?search=' + search + '&type=' + type + '&page=' + pageNumber + '#menu-grid';
 }
 
-function menuTools(search, type) {
-    const categoryLinks = [{ label: 'Todos', active: !type, url: menuUrl(search, '', 1) }];
-    for (const category of categories) {
-        categoryLinks.push({
-            label: category.label,
-            active: type === category.key,
-            url: menuUrl(search, category.key, 1)
-        });
-    }
-    return { search, type, categoryLinks };
-}
-
 router.use((req, res, next) => {
-    res.locals.tools = menuTools('', '');
+    res.locals.tools = view.menuTools('', '');
     next();
 });
 
@@ -56,17 +45,6 @@ function pagination(search, type, current, pageCount) {
         pageLinks,
         previousUrl: current > 1 ? menuUrl(search, type, current - 1) : '',
         nextUrl: current < pageCount ? menuUrl(search, type, current + 1) : ''
-    };
-}
-
-function plateForView(plate) {
-    return {
-        name: plate.name,
-        typeLabel: categoryLabel(plate.type),
-        description: plate.description,
-        price: plate.price,
-        preparationTime: plate.preparationTime,
-        url: plateUrl(plate)
     };
 }
 
@@ -101,12 +79,12 @@ router.get('/', async (req, res) => {
     const result = await menu.getPaginatedMenu(filter, pageNumber);
     const menuPlates = [];
     for (const plate of result.menuPlates) {
-        menuPlates.push(plateForView(plate));
+        menuPlates.push(view.plateForView(plate));
     }
     res.render('index', {
         pageTitle: 'Carta',
         menuPlates,
-        tools: menuTools(search, type),
+        tools: view.menuTools(search, type),
         pages: pagination(search, type, result.pageNumber, result.pageCount)
     });
 });
@@ -164,7 +142,7 @@ router.get('/plates/:plateId', async (req, res) => {
 
     res.render('plate-detail', {
         pageTitle: plate.name,
-        plate: plateForView(plate),
+        plate: view.plateForView(plate),
         related,
         selectedAllergens: selectedAllergens(plate.allergens),
         ingredientForm: ingredientForm(plate)
