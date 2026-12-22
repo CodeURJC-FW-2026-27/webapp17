@@ -133,16 +133,14 @@ function preparePhoto(key) {
 
     clear.addEventListener('click', () => {
         input.value = '';
-        field(key, 'remove').value = 'no';
-        showPhoto(field(key, 'original').value);
-        clear.classList.add('hidden');
+        field(key, 'remove').value = 'yes';
+        showPhoto('');
         showError(key, 'image', imageError(key));
     });
 
     field(key, 'form').addEventListener('reset', () => {
         field(key, 'remove').value = 'no';
         showPhoto(field(key, 'original').value);
-        clear.classList.add('hidden');
     });
 }
 

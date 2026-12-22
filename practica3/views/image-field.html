@@ -8,4 +8,4 @@
 <div id="{{key}}-preview" class="photo-preview">
     {{#imageUrl}}<img src="{{imageUrl}}" alt="Imagen actual">{{/imageUrl}}
 </div>
-<button type="button" class="btn secondary-button hidden" id="{{key}}-clear">Quitar imagen</button>
+<button type="button" class="btn secondary-button{{^imageUrl}} hidden{{/imageUrl}}" id="{{key}}-clear">Quitar imagen</button>

@@ -1,26 +1,30 @@
 import { allergenOptions, categoryLabel } from './choices.js';
-import { validSearch, nameError, descriptionError, priceError, timeError } from '../public/js/rules.js';
 
-export { validSearch };
+import { nameError, descriptionError, timeError, priceError } from '../public/js/rules.js';
 
-export function validateText(body) {
+export function validateItem(body, parent) {
     const message = nameError(body.name) || descriptionError(body.description);
     if (message) {
         throw new Error(message);
     }
 
-    return {
+    const item = {
         name: body.name,
         searchName: body.name.toUpperCase(),
         description: body.description
     };
+    if (parent) {
+        item.plateId = parent._id;
+    } else {
+        validatePlate(body, item);
+    }
+    return item;
 }
 
-export function validatePlate(body, plate) {
+function validatePlate(body, plate) {
     if (!categoryLabel(body.type)) {
         throw new Error('Selecciona un tipo de plato válido.');
     }
-
     const message = priceError(body.price) || timeError(body.preparationTime);
     if (message) {
         throw new Error(message);
@@ -59,10 +63,10 @@ function validateAllergens(values) {
     return result;
 }
 
-export function validateImage(file, previousImage) {
+export function validateImage(file, previous, removeImage) {
     if (!file) {
-        if (previousImage) {
-            return previousImage;
+        if (previous) {
+            return removeImage === 'yes' ? '' : previous.imageFilename;
         }
         throw new Error('Selecciona una imagen del elemento.');
     }

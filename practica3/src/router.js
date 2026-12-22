@@ -2,9 +2,9 @@ import express from 'express';
 import multer from 'multer';
 import * as menu from './menuService.js';
 import * as view from './viewData.js';
-import { nameError } from '../public/js/rules.js';
+import { validSearch, nameError } from '../public/js/rules.js';
 import { allergenFields, categories, categoryLabel } from './choices.js';
-import { validSearch, validateImage, validatePlate, validateText } from './validation.js';
+import { validateImage, validateItem } from './validation.js';
 
 const router = express.Router();
 const uploadImage = multer({ dest: menu.uploadsFolder }).single('image');
@@ -150,17 +150,12 @@ function prepareIngredientForm(req, res, next) {
 async function saveItem(req, res, parent, previous) {
     let item;
     try {
-        item = validateText(req.body || {});
-        if (parent) {
-            item.plateId = parent._id;
-        } else {
-            validatePlate(req.body, item);
-        }
+        item = validateItem(req.body || {}, parent);
         const currentId = previous ? previous._id.toString() : '';
         if (await menu.isDuplicate(item.name, parent, currentId)) {
             throw new Error('Ya existe un elemento con ese nombre.');
         }
-        item.imageFilename = validateImage(req.file, previous?.imageFilename);
+        item.imageFilename = validateImage(req.file, previous, req.body.removeImage);
         await menu.storeItem(item, previous);
     } catch (error) {
         await menu.removeImage(req.file?.filename);
