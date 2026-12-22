@@ -394,5 +394,138 @@ https://youtu.be/EEe9aFpEv5A
 
 ## Práctica 3 — Mejora de la experiencia del usuario con JavaScript
 
+### Instrucciones de ejecución
+
+#### Requisitos
+
+Para ejecutar la aplicación es necesario tener instalado Node.js 22.21.0 o posterior, npm y MongoDB Community Server. La versión de MongoDB indicada para el proyecto es la 8.2.1.
+
+MongoDB Compass es opcional y permite consultar los datos, pero no sustituye al servidor MongoDB.
+
+#### 1. Descargar el proyecto
+
+Abrir una terminal en la carpeta donde se quiera descargar el repositorio y ejecutar:
+
+git clone https://github.com/CodeURJC-FW-2026-27/webapp17.git
+
+Después, entrar en la carpeta de la práctica:
+
+cd webapp17/practica3
+
+Si el repositorio ya está descargado, abrir una terminal dentro de su carpeta practica3. Los siguientes comandos deben ejecutarse desde esa carpeta, donde se encuentra package.json.
+
+#### 2. Instalar las dependencias
+
+Ejecutar npm install para descargar las dependencias del proyecto.
+
+La aplicación no necesita compilarse, ya que Node.js ejecuta directamente el código JavaScript.
+
+#### 3. Iniciar MongoDB
+
+El servidor MongoDB debe estar funcionando en 127.0.0.1:27017.
+
+En Windows, si MongoDB se instaló como servicio, comprobar desde la aplicación Servicios que MongoDB Server está en ejecución.
+
+Si ya hay un servidor MongoDB funcionando en ese puerto, no es necesario iniciar otro. Abrir únicamente MongoDB Compass no inicia el servidor.
+
+#### 4. Iniciar la aplicación
+
+Desde la carpeta practica3, ejecutar npm start.
+
+Este comando inicia el servidor web. MongoDB debe estar iniciado por separado.
+
+Mantener abierta la terminal mientras se utiliza la aplicación. Para detenerla, pulsar Ctrl+C.
+
+#### 5. Abrir la aplicación
+
+Acceder a http://localhost:3001/ desde el navegador.
+
+No hay que abrir directamente los archivos HTML ni utilizar Live Server, porque las páginas necesitan ser procesadas por Express y Mustache.
+
+Después de modificar el código del servidor, detenerlo y volver a ejecutar npm start.
+
+#### Ejecución desde PowerShell
+
+Si PowerShell muestra un error indicando que no puede ejecutar npm.ps1, utilizar:
+
+- npm.cmd install para instalar las dependencias.
+- npm.cmd start para iniciar la aplicación.
+
+#### Configuración
+
+La práctica 3 utiliza el puerto 3001 y se conecta a MongoDB mediante mongodb://127.0.0.1:27017.
+
+Los datos se guardan en la base sakura_buffet_p3, en las colecciones plates e ingredients. Esta base de datos es independiente de la utilizada en la práctica 2.
+
+El puerto se configura en src/app.js y la conexión con MongoDB en src/menuService.js. No es necesario crear un archivo .env.
+
+#### Datos e imágenes de ejemplo
+
+Al iniciar la aplicación, si la colección de platos está vacía, se cargan automáticamente 18 platos y cuatro ingredientes. Los ingredientes de ejemplo están asociados a Tempura Uramaki.
+
+Los 18 platos permiten comprobar tres tandas de seis elementos con el scroll infinito.
+
+Si ya existen platos en la base de datos, los ejemplos no se vuelven a insertar y se conservan los cambios realizados.
+
+Las imágenes originales están en data/images/ y se copian a uploads/ al arrancar. Las imágenes subidas mediante los formularios también se guardan en uploads/.
+
+Las carpetas node_modules/ y uploads/ se generan durante la instalación o ejecución y no se incluyen en GitHub.
+
+### Descripción de ficheros
+
+Las siguientes rutas corresponden a la carpeta practica3.
+
+#### Servidor
+
+- **src/app.js:** configura Express y Mustache, publica los archivos estáticos, permite recibir JSON, conecta el router, carga los ejemplos e inicia el servidor en el puerto 3001.
+- **src/router.js:** gestiona las rutas de platos e ingredientes, las búsquedas, las categorías y las operaciones de creación, edición y borrado. También atiende las comprobaciones de nombres mediante AJAX y las peticiones de imágenes.
+- **src/menuService.js:** gestiona la conexión con MongoDB, carga los ejemplos y realiza las consultas y operaciones sobre los datos. Obtiene las tandas del scroll infinito y elimina las imágenes cuando corresponde.
+- **src/viewData.js:** prepara los datos utilizados por las plantillas, como los enlaces, las etiquetas, las categorías seleccionadas y los valores de los formularios.
+- **src/validation.js:** valida los datos recibidos por el servidor, reutiliza las reglas compartidas y comprueba las categorías, los alérgenos y las extensiones de las imágenes.
+- **src/choices.js:** define las categorías de platos y los alérgenos disponibles y prepara sus opciones para los formularios.
+
+#### JavaScript del cliente
+
+- **public/js/rules.js:** contiene las reglas de validación compartidas entre el navegador y el servidor. Comprueba nombres, descripciones, precios y tiempos. El precio permitido es de 1 a 100 €, con un máximo de dos decimales, y el tiempo de 0 a 60 minutos enteros.
+- **public/js/requests.js:** realiza las peticiones con fetch, muestra el indicador de procesamiento y gestiona el modal común de Bootstrap.
+- **public/js/menu.js:** carga más platos cuando el usuario baja por la página, añade los resultados al listado y permite reintentar la carga si ocurre un error.
+- **public/js/fields.js:** valida los campos, muestra los errores debajo de ellos, comprueba los nombres mediante AJAX y gestiona la previsualización y retirada de imágenes.
+- **public/js/forms.js:** envía los formularios mediante AJAX y actualiza los ingredientes sin recargar la página. También permite editarlos en sus tarjetas y gestiona el borrado de platos e ingredientes.
+
+#### Vistas
+
+Las plantillas tienen extensión .html y se procesan con Mustache.
+
+- **views/index.html:** muestra la página principal, el botón de creación y los primeros platos.
+- **views/plate-list.html:** genera las tarjetas de una tanda de platos y contiene la dirección para cargar la siguiente. Se utiliza tanto en la carga inicial como en las peticiones AJAX.
+- **views/plate-detail.html:** muestra los datos de un plato, sus ingredientes, los botones de acción y el formulario para añadir ingredientes.
+- **views/plate-form.html:** contiene el formulario compartido para crear y editar platos.
+- **views/ingredient-card.html:** muestra un ingrediente y su formulario de edición integrado. Se utiliza también para devolver la tarjeta actualizada después de una petición AJAX.
+- **views/ingredient-form.html:** contiene el formulario compartido para añadir y editar ingredientes.
+- **views/error.html:** muestra una página de error y permite volver a la página correspondiente. Los errores de los formularios enviados mediante AJAX se muestran en el modal.
+
+#### Partials de Mustache
+
+- **views/header.html:** contiene los metadatos, los enlaces a los estilos, la cabecera y la navegación compartida.
+- **views/footer.html:** contiene el pie de página, el indicador de procesamiento, el modal y la carga del JavaScript de Bootstrap.
+- **views/menu-tools.html:** contiene el buscador por nombre y los botones de categorías.
+- **views/name-field.html:** contiene el campo de nombre, su mensaje de validación y el identificador del elemento editado.
+- **views/description-field.html:** contiene el campo de descripción y su mensaje de validación.
+- **views/image-field.html:** contiene el campo de imagen, la previsualización, el botón para quitarla y los campos ocultos necesarios para gestionar su eliminación.
+
+#### Datos, estilos y bibliotecas
+
+- **data/menu.json:** contiene los platos e ingredientes de ejemplo.
+- **data/images/:** contiene las imágenes originales de los ejemplos.
+- **public/css/menu.css:** define los estilos propios de las páginas, tarjetas, formularios, imágenes y elementos de procesamiento.
+- **public/vendor/bootstrap/bootstrap.css:** contiene los estilos de Bootstrap.
+- **public/vendor/bootstrap/bootstrap.bundle.js:** contiene el JavaScript de Bootstrap necesario para los modales.
+
+#### Archivos del proyecto
+
+- **package.json:** define el nombre del proyecto, las dependencias y el comando npm start.
+- **package-lock.json:** registra las versiones concretas de las dependencias.
+- **.gitignore:** excluye del repositorio las carpetas node_modules/ y uploads/.
+
 ### Vídeo en Youtube
 https://youtu.be/EMU2ni08Pfo?si=Pm2Yej85mvANdPt5
