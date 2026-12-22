@@ -579,10 +579,12 @@ Las plantillas tienen extensión .html y se procesan con Mustache.
 - Eliminación de ingredientes mediante AJAX; retirada de sus tarjetas sin recargar la página; actualización del mensaje que aparece cuando no quedan ingredientes.
 - Agrupar en menuService.js las funciones para consultar, guardar y borrar platos e ingredientes, además de eliminar sus imágenes. Actualizar app.js y router.js para utilizar ese
 archivo.
+
 **Commits más significativos:**
 1. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/f62011373d3190ad0567217bd2e9b5c8baffb4a5
 2. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/5b0e4226f1d68be58c40476d5223f5d7e0d3f490
 3. https://github.com/CodeURJC-FW-2026-27/webapp17/commit/306dde46100febfd396bd717460802043dd57428
+
 **Ficheros en los que más he participado:**
 - practica3/src/menuService.js
 - practica3/src/router.js
