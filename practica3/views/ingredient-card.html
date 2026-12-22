@@ -8,7 +8,7 @@
         <p class="ingredient-description">{{ingredient.description}}</p>
         <div class="d-flex flex-wrap gap-2">
             <button type="button" class="btn secondary-button" id="edit-{{ingredient._id}}">Editar</button>
-            <form method="post" action="{{url}}/delete"><button class="btn danger-button" type="submit">Borrar</button></form>
+            <button type="button" class="btn danger-button" id="delete-{{ingredient._id}}">Borrar</button>
         </div>
     </div>
 </article>

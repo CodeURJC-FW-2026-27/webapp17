@@ -225,21 +225,18 @@ router.post('/plates/:plateId/delete', async (req, res) => {
 });
 
 router.post('/plates/:plateId/ingredients/:ingredientId/delete', async (req, res) => {
-    let backUrl = '/';
     try {
         const plate = await menu.findPlate(req.params.plateId);
         const item = plate && await menu.findIngredient(plate, req.params.ingredientId);
-        backUrl = plate ? plateUrl(plate) : '/';
         if (!item || !await menu.deleteIngredient(item)) {
-            return showError(res, 'El ingrediente solicitado no existe.', backUrl, 404);
+            return sendProblem(res, 'El ingrediente ya no existe.');
         }
-        showConfirmation(res, 'El ingrediente se ha borrado.', backUrl, 'Ver el detalle');
+        res.json({ valid: true });
     } catch (error) {
         console.error(error);
-        showError(res, 'No se ha podido completar el borrado del ingrediente.', backUrl, 500);
+        sendProblem(res, 'No se ha podido completar el borrado del ingrediente.');
     }
 });
-
 async function checkName(req, res) {
     try {
         const message = nameError(req.body?.name);

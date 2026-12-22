@@ -36,6 +36,23 @@ function updateIngredient(key, html) {
     prepareForm(id);
 }
 
+async function deleteItem(key) {
+    const url = key === 'plate' ? plateUrl.value : plateUrl.value + '/ingredients/' + key;
+    try {
+        await request(url + '/delete', { method: 'POST' });
+        if (key === 'plate') {
+            window.location.href = '/';
+        } else {
+            document.getElementById('card-' + key).remove();
+            if (document.getElementsByClassName('ingredient-card').length === 0) {
+                document.getElementById('empty-list').classList.remove('hidden');
+            }
+        }
+    } catch (error) {
+        showMessage(error.message);
+    }
+}
+
 // The server sends a URL for a plate and a rendered card for an ingredient.
 async function saveForm(key, form) {
     if (!await validateForm(key)) {
@@ -78,6 +95,7 @@ function prepareForm(key) {
                 showEditor(key, false);
             }
         });
+        document.getElementById('delete-' + key).addEventListener('click', () => deleteItem(key));
     }
 }
 
