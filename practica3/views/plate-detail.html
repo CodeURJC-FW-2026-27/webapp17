@@ -39,9 +39,9 @@
             {{/plate}}
             <section class="mb-4" aria-labelledby="ingredients-title">
                 <h2 class="section-title mb-3" id="ingredients-title">Ingredientes asociados</h2>
-                <div class="row g-4">
+                <div class="row g-4" id="ingredient-list">
                     {{#related}}
-                    <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="col-12 col-sm-6 col-lg-3" id="card-{{_id}}">
                         <article class="ingredient-card h-100">
                             <img class="ingredient-image" src="{{url}}/image" alt="{{name}}">
                             <div class="ingredient-content">
@@ -54,9 +54,10 @@
                         </article>
                     </div>
                     {{/related}}
-                    {{^related}}<p class="col-12">Aún no hay ingredientes asociados a este plato.</p>{{/related}}
+                    
                 </div>
             </section>
+            <p id="empty-list" class="{{#related}}hidden {{/related}}">Aún no hay ingredientes asociados a este plato.</p>
             <section class="form-panel" aria-labelledby="ingredient-form-title">
                 <h2 class="section-title" id="ingredient-form-title">Crear un ingrediente</h2>
                 {{#ingredientForm}}{{>ingredient-form}}{{/ingredientForm}}
@@ -64,4 +65,5 @@
         </div>
     </section>
 </main>
+<script type="module" src="/js/forms.js"></script>
 {{>footer}}

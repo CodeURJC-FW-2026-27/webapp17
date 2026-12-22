@@ -1,16 +1,16 @@
-<form id="{{key}}-form" class="ingredient-form" method="post" action="{{formAction}}" enctype="multipart/form-data">
+<form novalidate class="ingredient-form" id="{{key}}-form" action="{{formAction}}" method="post" enctype="multipart/form-data">
     <input class="form-key" type="hidden" value="{{key}}">
     <div class="row g-3">
         <div class="col-12 col-md-6">
-            {{#textFields}}{{>name-field}}{{/textFields}}
+            {{>name-field}}
         </div>
         <div class="col-12 col-md-6">
             {{>image-field}}
         </div>
         <div class="col-12">
-            {{#textFields}}{{>description-field}}{{/textFields}}
+            {{>description-field}}
         </div>
-        <div class="col-12 d-flex justify-content-end gap-2">
+        <div class="col-12 d-flex flex-wrap justify-content-end gap-2">
             {{#cancelUrl}}<a class="btn secondary-button" href="{{cancelUrl}}">Cancelar</a>{{/cancelUrl}}
             <button class="btn search-button" type="submit">{{saveLabel}}</button>
         </div>

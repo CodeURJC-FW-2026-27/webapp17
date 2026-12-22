@@ -1,0 +1,10 @@
+{{#ingredient}}
+<article class="ingredient-card h-100" id="summary-{{_id}}">
+    <img class="ingredient-image" src="{{url}}/image" alt="{{name}}">
+    <div class="ingredient-content">
+        <h3 class="ingredient-name">{{name}}</h3>
+        <p class="ingredient-description">{{description}}</p>
+        <div class="d-flex flex-wrap gap-2">{{>item-actions}}</div>
+    </div>
+</article>
+{{/ingredient}}

@@ -66,41 +66,13 @@ router.get('/menu/:page', async (req, res) => {
 });
 
 function showPlateForm(res, plate) {
-    const editing = !!plate;
-    const categoryFields = [];
-    for (const category of categories) {
-        categoryFields.push({
-            key: category.key,
-            label: category.label,
-            selected: editing && plate.type === category.key
-        });
-    }
-    res.render('plate-form', {
-        pageTitle: editing ? 'Editar plato' : 'Crear un plato',
-        plate,
-        key: 'plate',
-        textFields: { key: 'plate', item: plate, namePlaceholder: 'Ej.: Tempura Uramaki', descriptionRows: 5 },
-        categoryFields,
-        allergens: allergenFields(editing ? plate.allergens : []),
-        formAction: editing ? plateUrl(plate) + '/edit' : '/plates/new',
-        cancelUrl: editing ? plateUrl(plate) : '/',
-        imageUrl: editing ? plateUrl(plate) + '/image' : '',
-        requireImage: !editing
-    });
+    res.render('plate-form', view.plateForm(plate));
 }
 
 function ingredientForm(plate, ingredient) {
-    const editing = !!ingredient;
-    return {
-        ingredient,
-        key: editing ? ingredient._id.toString() : 'ingredient',
-        textFields: { key: editing ? ingredient._id.toString() : 'ingredient', item: ingredient, namePlaceholder: 'Ej.: Aguacate', descriptionRows: 3 },
-        formAction: editing ? ingredientUrl(ingredient) + '/edit' : plateUrl(plate) + '/ingredients/new',
-        cancelUrl: editing ? plateUrl(plate) : '',
-        imageUrl: editing ? ingredientUrl(ingredient) + '/image' : '',
-        requireImage: !editing,
-        saveLabel: editing ? 'Guardar' : 'Crear'
-    };
+    const form = ingredient ? view.ingredientForView(plate, ingredient).editor : view.plateDetail(plate, []).ingredientForm;
+    form.cancelUrl = ingredient ? plateUrl(plate) : '';
+    return form;
 }
 
 router.get('/plates/new', (req, res) => {
@@ -177,7 +149,7 @@ router.get('/plates/:plateId/ingredients/:ingredientId/image', async (req, res) 
 function receiveImage(req, res, next) {
     uploadImage(req, res, (error) => {
         if (error) {
-            return showError(res, 'No se ha podido recibir la imagen del formulario.', res.locals.formBackUrl, 400);
+            return sendProblem(res, 'No se ha podido recibir la imagen del formulario.');
         }
         next();
     });
@@ -198,7 +170,7 @@ function prepareIngredientForm(req, res, next) {
     next();
 }
 
-async function saveItem(req, res, parent, previous, backUrl) {
+async function saveItem(req, res, parent, previous) {
     let item;
     try {
         item = validateText(req.body || {});
@@ -215,43 +187,45 @@ async function saveItem(req, res, parent, previous, backUrl) {
         await menu.storeItem(item, previous);
     } catch (error) {
         await menu.removeImage(req.file?.filename);
-        return showError(res, error.message, backUrl, 400);
+        return sendProblem(res, error.message);
     }
 
-    const message = previous ? 'El elemento se ha actualizado.' : 'El elemento se ha creado.';
-    showConfirmation(res, message, plateUrl(parent || item), 'Ver el detalle');
+    if (parent) {
+        res.render('ingredient-card', view.ingredientForView(parent, item));
+    } else {
+        res.json({ valid: true, url: view.plateUrl(item) });
+    }
 }
 
 async function savePlate(req, res) {
     try {
-        const editing = !!req.params.plateId;
-        const plate = editing && await menu.findPlate(req.params.plateId);
-        if (editing && !plate) {
+        const plate = req.params.plateId && await menu.findPlate(req.params.plateId);
+        if (req.params.plateId && !plate) {
             await menu.removeImage(req.file?.filename);
-            return showError(res, 'El plato solicitado no existe.', '/', 404);
+            return sendProblem(res, 'El plato ya no existe.');
         }
-        await saveItem(req, res, undefined, plate, res.locals.formBackUrl);
+        await saveItem(req, res, undefined, plate);
     } catch (error) {
         console.error(error);
         await menu.removeImage(req.file?.filename);
-        showError(res, 'No se ha podido guardar el plato.', res.locals.formBackUrl, 500);
+        sendProblem(res, 'No se ha podido guardar el plato.');
     }
 }
 
 async function saveIngredient(req, res) {
     try {
         const plate = await menu.findPlate(req.params.plateId);
-        const editing = !!req.params.ingredientId;
-        const ingredient = plate && editing && await menu.findIngredient(plate, req.params.ingredientId);
-        if (!plate || (editing && !ingredient)) {
+        const id = req.params.ingredientId;
+        const ingredient = plate && id && await menu.findIngredient(plate, id);
+        if (!plate || (id && !ingredient)) {
             await menu.removeImage(req.file?.filename);
-            return showError(res, 'El plato o ingrediente solicitado no existe.', plate ? plateUrl(plate) : '/', 404);
+            return sendProblem(res, 'El plato o ingrediente ya no existe.');
         }
-        await saveItem(req, res, plate, ingredient, res.locals.formBackUrl);
+        await saveItem(req, res, plate, ingredient);
     } catch (error) {
         console.error(error);
         await menu.removeImage(req.file?.filename);
-        showError(res, 'No se ha podido guardar el ingrediente.', res.locals.formBackUrl, 500);
+        sendProblem(res, 'No se ha podido guardar el ingrediente.');
     }
 }
 
@@ -311,3 +285,8 @@ async function checkName(req, res) {
 
 router.post('/plates/check-name', checkName);
 router.post('/plates/:plateId/ingredients/check-name', checkName);
+
+function sendProblem(res, message) {
+    res.status(400).json({ valid: false, message });
+}
+
