@@ -145,5 +145,77 @@
         "allergens": [],
         "imageFilename": "ice-cream.jpeg",
         "ingredients": []
+    },
+    {
+        "name": "Ebi tempura",
+        "type": "starter",
+        "description": "Gambas con una capa fina y crujiente de tempura, servidas recién hechas.",
+        "price": 7.5,
+        "preparationTime": 12,
+        "allergens": [
+            "crustaceans",
+            "gluten",
+            "eggs"
+        ],
+        "imageFilename": "ebi-tempura.jpg",
+        "ingredients": []
+    },
+    {
+        "name": "Aguacate con sésamo",
+        "type": "starter",
+        "description": "Láminas de aguacate con un aliño ligero y semillas de sésamo.",
+        "price": 4.5,
+        "preparationTime": 5,
+        "allergens": [
+            "sesame"
+        ],
+        "imageFilename": "sesame-avocado.jpg",
+        "ingredients": []
+    },
+    {
+        "name": "Arroz sumeshi",
+        "type": "main",
+        "description": "Arroz japonés de grano corto, sazonado con vinagre de arroz, sal y azúcar.",
+        "price": 3,
+        "preparationTime": 25,
+        "allergens": [],
+        "imageFilename": "sumeshi.jpg",
+        "ingredients": []
+    },
+    {
+        "name": "Nori tostado",
+        "type": "starter",
+        "description": "Láminas finas de alga tostada, crujientes y con un toque de sal.",
+        "price": 3.5,
+        "preparationTime": 3,
+        "allergens": [],
+        "imageFilename": "toasted-nori.jpeg",
+        "ingredients": []
+    },
+    {
+        "name": "Uramaki de la casa",
+        "type": "sushi",
+        "description": "Un rollo de arroz, aguacate y gamba crujiente con salsa de la casa.",
+        "price": 9.5,
+        "preparationTime": 12,
+        "allergens": [
+            "gluten",
+            "crustaceans",
+            "eggs"
+        ],
+        "imageFilename": "house-uramaki.jpg",
+        "ingredients": []
+    },
+    {
+        "name": "Helado de vainilla",
+        "type": "dessert",
+        "description": "Helado suave de vainilla para terminar el menú.",
+        "price": 3.25,
+        "preparationTime": 0,
+        "allergens": [
+            "milk"
+        ],
+        "imageFilename": "vanilla-ice-cream.jpeg",
+        "ingredients": []
     }
 ]
