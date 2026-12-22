@@ -1,10 +1,18 @@
-{{#ingredient}}
-<article class="ingredient-card h-100" id="summary-{{_id}}">
-    <img class="ingredient-image" src="{{url}}/image" alt="{{name}}">
+<article class="ingredient-card h-100" id="summary-{{ingredient._id}}">
+    {{#ingredient.imageFilename}}
+    <img class="ingredient-image" src="{{url}}/image?v={{ingredient.imageFilename}}" alt="{{ingredient.name}}">
+    {{/ingredient.imageFilename}}
+    {{^ingredient.imageFilename}}<div class="ingredient-image empty-photo">Sin imagen</div>{{/ingredient.imageFilename}}
     <div class="ingredient-content">
-        <h3 class="ingredient-name">{{name}}</h3>
-        <p class="ingredient-description">{{description}}</p>
-        <div class="d-flex flex-wrap gap-2">{{>item-actions}}</div>
+        <h3 class="ingredient-name">{{ingredient.name}}</h3>
+        <p class="ingredient-description">{{ingredient.description}}</p>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn secondary-button" id="edit-{{ingredient._id}}">Editar</button>
+            <form method="post" action="{{url}}/delete"><button class="btn danger-button" type="submit">Borrar</button></form>
+        </div>
     </div>
 </article>
-{{/ingredient}}
+<div class="form-panel hidden" id="editor-{{ingredient._id}}">
+    <h3 class="ingredient-name">Editar ingrediente</h3>
+    {{#editor}}{{>ingredient-form}}{{/editor}}
+</div>

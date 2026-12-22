@@ -11,7 +11,8 @@
             <article class="detail-panel mb-4">
                 <div class="row g-4 align-items-center">
                     <div class="col-12 col-lg-5">
-                        <img class="detail-image" src="{{url}}/image" alt="{{name}}">
+                        {{#hasImage}}<img class="detail-image" src="{{url}}/image" alt="{{name}}">{{/hasImage}}
+                        {{^hasImage}}<div class="detail-image empty-photo">Sin imagen</div>{{/hasImage}}
                     </div>
                     <div class="col-12 col-lg-7">
                         <p class="plate-category">{{typeLabel}}</p>
@@ -29,7 +30,8 @@
                             </dd>
                         </dl>
                         <div class="d-flex flex-wrap gap-2">
-                            {{>item-actions}}
+                            <a class="btn secondary-button" href="{{url}}/edit">Editar</a>
+                            <form method="post" action="{{url}}/delete"><button class="btn danger-button" type="submit">Borrar</button></form>
                             <input type="hidden" id="plate-url" value="{{url}}">
                             <a class="btn search-button" href="/#menu-grid">Volver a la página principal</a>
                         </div>
@@ -40,26 +42,16 @@
             <section class="mb-4" aria-labelledby="ingredients-title">
                 <h2 class="section-title mb-3" id="ingredients-title">Ingredientes asociados</h2>
                 <div class="row g-4" id="ingredient-list">
-                    {{#related}}
-                    <div class="col-12 col-sm-6 col-lg-3" id="card-{{_id}}">
-                        <article class="ingredient-card h-100">
-                            <img class="ingredient-image" src="{{url}}/image" alt="{{name}}">
-                            <div class="ingredient-content">
-                                <h3 class="ingredient-name">{{name}}</h3>
-                                <p class="ingredient-description">{{description}}</p>
-                                <div class="d-flex flex-wrap gap-2">
-                                    {{>item-actions}}
-                                </div>
-                            </div>
-                        </article>
+                    {{#cards}}
+                    <div class="col-12 col-sm-6 col-lg-3" id="card-{{ingredient._id}}">
+                        {{>ingredient-card}}
                     </div>
-                    {{/related}}
-                    
+                    {{/cards}}
                 </div>
+                <p id="empty-list" class="{{#hasIngredients}}hidden{{/hasIngredients}}">Aún no hay ingredientes asociados a este plato.</p>
             </section>
-            <p id="empty-list" class="{{#related}}hidden {{/related}}">Aún no hay ingredientes asociados a este plato.</p>
             <section class="form-panel" aria-labelledby="ingredient-form-title">
-                <h2 class="section-title" id="ingredient-form-title">Crear un ingrediente</h2>
+                <h2 class="section-title" id="ingredient-form-title">Añadir un ingrediente</h2>
                 {{#ingredientForm}}{{>ingredient-form}}{{/ingredientForm}}
             </section>
         </div>

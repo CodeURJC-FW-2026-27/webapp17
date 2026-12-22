@@ -11,7 +11,7 @@
             {{>description-field}}
         </div>
         <div class="col-12 d-flex flex-wrap justify-content-end gap-2">
-            {{#cancelUrl}}<a class="btn secondary-button" href="{{cancelUrl}}">Cancelar</a>{{/cancelUrl}}
+            {{#item}}<button class="btn secondary-button" type="button" id="cancel-{{key}}">Cancelar</button>{{/item}}
             <button class="btn search-button" type="submit">{{saveLabel}}</button>
         </div>
     </div>

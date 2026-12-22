@@ -1,24 +1,60 @@
-import { request, showMessage } from './requests.js';
+import { dialog, request, showMessage } from './requests.js';
 import { field, prepareFields, validateForm } from './fields.js';
 
+const plateUrl = document.getElementById('plate-url');
 const list = document.getElementById('ingredient-list');
 
-function addIngredient(key, html) {
-    const card = document.createElement('div');
-    card.classList.add('col-12', 'col-sm-6', 'col-lg-3');
-    card.innerHTML = html;
-    const summary = card.getElementsByClassName('ingredient-card')[0];
-    card.id = 'card-' + summary.id.slice(8);
-    list.appendChild(card);
-    field(key, 'form').reset();
-    document.getElementById('empty-list').classList.add('hidden');
+function showEditor(id, editing) {
+    const card = document.getElementById('card-' + id);
+    const summary = document.getElementById('summary-' + id);
+    const editor = document.getElementById('editor-' + id);
+    if (editing) {
+        card.classList.remove('col-sm-6', 'col-lg-3');
+        summary.classList.add('hidden');
+        editor.classList.remove('hidden');
+    } else {
+        card.classList.add('col-sm-6', 'col-lg-3');
+        summary.classList.remove('hidden');
+        editor.classList.add('hidden');
+    }
 }
 
-for (const input of document.getElementsByClassName('form-key')) {
-    const key = input.value;
+// The new HTML needs its own listeners, including the edit and delete buttons.
+function updateIngredient(key, html) {
+    let card = document.getElementById('card-' + key);
+    if (key === 'ingredient') {
+        card = document.createElement('div');
+        card.classList.add('col-12');
+        list.appendChild(card);
+        document.getElementById('empty-list').classList.add('hidden');
+    }
+    field(key, 'form').reset();
+    card.innerHTML = html;
+    const id = card.getElementsByClassName('form-key')[0].value;
+    card.id = 'card-' + id;
+    showEditor(id, false);
+    prepareForm(id);
+}
+
+// The server sends a URL for a plate and a rendered card for an ingredient.
+async function saveForm(key, form) {
+    if (!await validateForm(key)) {
+        return;
+    }
+    const data = new FormData(form);
+    const result = await request(form.action, { method: 'POST', body: data }, key !== 'plate');
+    if (key === 'plate') {
+        window.location.href = result.url;
+    } else {
+        updateIngredient(key, result);
+    }
+}
+
+function prepareForm(key) {
     prepareFields(key);
     const form = field(key, 'form');
     let saving = false;
+
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (saving) {
@@ -26,20 +62,26 @@ for (const input of document.getElementsByClassName('form-key')) {
         }
         saving = true;
         try {
-            if (await validateForm(key)) {
-                const result = await request(form.action, { method: 'POST', body: new FormData(form) }, key !== 'plate');
-                if (key === 'plate') {
-                    window.location.href = result.url;
-                } else if (list) {
-                    addIngredient(key, result);
-                } else {
-                    window.location.href = form.action.split('/ingredients/')[0];
-                }
-            }
+            await saveForm(key, form);
         } catch (error) {
             showMessage(error.message);
         } finally {
             saving = false;
         }
     });
+
+    if (key !== 'plate' && key !== 'ingredient') {
+        document.getElementById('edit-' + key).addEventListener('click', () => showEditor(key, true));
+        document.getElementById('cancel-' + key).addEventListener('click', () => {
+            if (!saving) {
+                form.reset();
+                showEditor(key, false);
+            }
+        });
+    }
 }
+
+for (const input of document.getElementsByClassName('form-key')) {
+    prepareForm(input.value);
+}
+

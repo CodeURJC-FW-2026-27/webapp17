@@ -86,17 +86,7 @@ router.get('/plates/:plateId', async (req, res) => {
     }
 
     const related = await menu.getIngredients(plate);
-    for (const ingredient of related) {
-        ingredient.url = ingredientUrl(ingredient);
-    }
-
-    res.render('plate-detail', {
-        pageTitle: plate.name,
-        plate: view.plateForView(plate),
-        related,
-        selectedAllergens: selectedAllergens(plate.allergens),
-        ingredientForm: ingredientForm(plate)
-    });
+    res.render('plate-detail', view.plateDetail(plate, related));
 });
 
 function selectedAllergens(allergens) {
@@ -115,19 +105,6 @@ router.get('/plates/:plateId/edit', async (req, res) => {
         return showError(res, 'El plato solicitado no existe.', '/', 404);
     }
     showPlateForm(res, plate);
-});
-
-router.get('/plates/:plateId/ingredients/:ingredientId/edit', async (req, res) => {
-    const plate = await menu.findPlate(req.params.plateId);
-    const ingredient = plate && await menu.findIngredient(plate, req.params.ingredientId);
-    if (!ingredient) {
-        return showError(res, 'El ingrediente solicitado no existe.', plate ? plateUrl(plate) : '/', 404);
-    }
-    res.render('ingredient-edit', {
-        pageTitle: 'Editar ingrediente',
-        plateName: plate.name,
-        ingredientForm: ingredientForm(plate, ingredient)
-    });
 });
 
 function sendImage(res, item) {
