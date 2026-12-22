@@ -8,6 +8,7 @@ app.use(express.static('./public'));
 app.set('views', './views');
 app.engine('html', mustacheExpress());
 app.set('view engine', 'html');
+app.use(express.json());
 app.use('/', router);
 app.use((req, res) => {
     showError(res, 'La página solicitada no existe.', '/', 404);
@@ -15,8 +16,8 @@ app.use((req, res) => {
 
 try {
     await loadDemoData();
-    app.listen(3000, '127.0.0.1', () => {
-        console.log('Sakura Buffet: http://localhost:3000/');
+    app.listen(3001, '127.0.0.1', () => {
+        console.log('Sakura Buffet: http://localhost:3001/');
     });
 } catch (error) {
     console.error(error);

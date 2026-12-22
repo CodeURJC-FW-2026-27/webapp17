@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import { MongoClient, ObjectId } from 'mongodb';
 
 const client = new MongoClient('mongodb://127.0.0.1:27017');
-const db = client.db('sakura_buffet_p2');
+const db = client.db('sakura_buffet_p3');
 export const plates = db.collection('plates');
 export const ingredients = db.collection('ingredients');
 export const uploadsFolder = './uploads';
