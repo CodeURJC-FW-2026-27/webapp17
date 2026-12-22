@@ -1,0 +1,26 @@
+<div class="menu-tools">
+    <div class="container">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-lg-5">
+                <form class="menu-search" role="search" method="get" action="/#menu-grid">
+                    <label class="form-label" for="plate-search">Buscar por nombre</label>
+                    <input type="hidden" name="type" value="{{type}}">
+                    <div class="input-group">
+                        <input class="form-control" type="search" id="plate-search" name="search"
+                               value="{{search}}" maxlength="80" placeholder="Ej.: nigiri, udon, tempura…">
+                        <button class="btn search-button" type="submit">Buscar</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-12 col-lg-7">
+                <p class="form-label" id="category-label">Tipos de plato</p>
+                <div class="d-flex flex-wrap gap-2" role="group" aria-labelledby="category-label">
+                    {{#categoryLinks}}
+                    <a class="btn category-button{{#active}} active{{/active}}" href="{{url}}"
+                       {{#active}}aria-current="true"{{/active}}>{{label}}</a>
+                    {{/categoryLinks}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

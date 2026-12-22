@@ -1,0 +1,66 @@
+{{>header}}
+<main>
+    <section class="menu-section" aria-labelledby="menu-title">
+        <div class="container">
+            {{#plate}}
+            <div class="menu-heading mb-4">
+                <p class="menu-eyebrow">De nuestra carta</p>
+                <h1 class="menu-title" id="menu-title">{{name}}</h1>
+                <div class="menu-heading-divider" aria-hidden="true"></div>
+            </div>
+            <article class="detail-panel mb-4">
+                <div class="row g-4 align-items-center">
+                    <div class="col-12 col-lg-5">
+                        <img class="detail-image" src="{{url}}/image" alt="{{name}}">
+                    </div>
+                    <div class="col-12 col-lg-7">
+                        <p class="plate-category">{{typeLabel}}</p>
+                        <h2 class="section-title">Descripción</h2>
+                        <p class="detail-description">{{description}}</p>
+                        <dl class="plate-attributes">
+                            <dt>Precio</dt>
+                            <dd class="plate-price">{{price}} €</dd>
+                            <dt>Tiempo de preparación</dt>
+                            <dd>{{preparationTime}} minutos</dd>
+                            <dt>Alérgenos</dt>
+                            <dd>
+                                {{#selectedAllergens}}<span class="allergen-name">{{label}}</span>{{/selectedAllergens}}
+                                {{^selectedAllergens}}No declarados en la ficha.{{/selectedAllergens}}
+                            </dd>
+                        </dl>
+                        <div class="d-flex flex-wrap gap-2">
+                            {{>item-actions}}
+                            <a class="btn search-button" href="/#menu-grid">Volver a la página principal</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            {{/plate}}
+            <section class="mb-4" aria-labelledby="ingredients-title">
+                <h2 class="section-title mb-3" id="ingredients-title">Ingredientes asociados</h2>
+                <div class="row g-4">
+                    {{#related}}
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <article class="ingredient-card h-100">
+                            <img class="ingredient-image" src="{{url}}/image" alt="{{name}}">
+                            <div class="ingredient-content">
+                                <h3 class="ingredient-name">{{name}}</h3>
+                                <p class="ingredient-description">{{description}}</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    {{>item-actions}}
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    {{/related}}
+                    {{^related}}<p class="col-12">Aún no hay ingredientes asociados a este plato.</p>{{/related}}
+                </div>
+            </section>
+            <section class="form-panel" aria-labelledby="ingredient-form-title">
+                <h2 class="section-title" id="ingredient-form-title">Crear un ingrediente</h2>
+                {{#ingredientForm}}{{>ingredient-form}}{{/ingredientForm}}
+            </section>
+        </div>
+    </section>
+</main>
+{{>footer}}

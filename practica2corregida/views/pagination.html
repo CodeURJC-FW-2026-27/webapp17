@@ -1,0 +1,10 @@
+{{#showPages}}
+<nav class="d-flex flex-wrap justify-content-center gap-2 menu-pagination" aria-label="Páginas de la carta">
+    {{#previousUrl}}<a class="btn secondary-button" href="{{previousUrl}}">Anterior</a>{{/previousUrl}}
+    {{#pageLinks}}
+    <a class="btn category-button{{#active}} active{{/active}}" href="{{url}}"
+       {{#active}}aria-current="page"{{/active}}>{{number}}</a>
+    {{/pageLinks}}
+    {{#nextUrl}}<a class="btn secondary-button" href="{{nextUrl}}">Siguiente</a>{{/nextUrl}}
+</nav>
+{{/showPages}}

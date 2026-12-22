@@ -1,0 +1,17 @@
+{{>header}}
+<main>
+    <section class="menu-section" aria-labelledby="menu-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="form-panel">
+                        <h1 class="menu-title mb-3" id="menu-title">{{pageTitle}}</h1>
+                        <p class="menu-introduction mb-4">{{message}}</p>
+                        <a class="btn search-button" href="{{backUrl}}">{{#buttonLabel}}{{buttonLabel}}{{/buttonLabel}}{{^buttonLabel}}Volver{{/buttonLabel}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{{>footer}}

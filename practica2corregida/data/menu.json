@@ -1,0 +1,149 @@
+[
+    {
+        "name": "Nigiri de salmón flambeado",
+        "type": "sushi",
+        "description": "Increíble nigiri de salmón fresco, ligeramente flameado y servido con salsa de soja.",
+        "price": 11.95,
+        "preparationTime": 15,
+        "allergens": [],
+        "imageFilename": "salmon-nigiri.png",
+        "ingredients": []
+    },
+    {
+        "name": "Tempura Uramaki",
+        "type": "sushi",
+        "description": "Rollos de sushi crujientes con gambas en tempura, aguacate, arroz sazonado y alga nori. El contraste entre el relleno suave y el rebozado aporta diferentes texturas en cada bocado.",
+        "price": 14.75,
+        "preparationTime": 18,
+        "allergens": [
+            "gluten",
+            "crustaceans",
+            "sesame",
+            "sulphites",
+            "eggs"
+        ],
+        "imageFilename": "tempura-uramaki.jpg",
+        "ingredients": [
+            {
+                "name": "Gambas en tempura",
+                "description": "Gambas con un rebozado ligero y crujiente de harina y huevo. Aportan el relleno principal del uramaki.",
+                "imageFilename": "tempura-prawns.jpg"
+            },
+            {
+                "name": "Aguacate",
+                "description": "Fruta de textura cremosa y sabor suave que equilibra el relleno crujiente.",
+                "imageFilename": "avocado.jpg"
+            },
+            {
+                "name": "Arroz de sushi",
+                "description": "Arroz de grano corto sazonado con vinagre, azúcar y sal. Forma la capa exterior del uramaki.",
+                "imageFilename": "sushi-rice.jpg"
+            },
+            {
+                "name": "Alga nori",
+                "description": "Lámina de alga tostada que envuelve el relleno y ayuda a mantener la forma del rollo.",
+                "imageFilename": "nori.jpeg"
+            }
+        ]
+    },
+    {
+        "name": "Rollitos de Primavera (2 unidades)",
+        "type": "starter",
+        "description": "Crujiente rollito relleno de verduras frescas y carne, acompañado de salsa agridulce.",
+        "price": 8.5,
+        "preparationTime": 15,
+        "allergens": [],
+        "imageFilename": "spring-rolls.webp",
+        "ingredients": []
+    },
+    {
+        "name": "Jiao-Zi (8 unidades)",
+        "type": "starter",
+        "description": "Delicadas empanadillas japonesas al vapor, rellenas de sabor oriental.",
+        "price": 8.0,
+        "preparationTime": 10,
+        "allergens": [],
+        "imageFilename": "jiaozi.jpg",
+        "ingredients": []
+    },
+    {
+        "name": "Sopa de Wan-Tun",
+        "type": "main",
+        "description": "Sopa tradicional japonesa elaborada con un suave caldo de pollo aromático, wan-tun rellenos y verduras.",
+        "price": 6.5,
+        "preparationTime": 12,
+        "allergens": [],
+        "imageFilename": "wonton-soup.jpg",
+        "ingredients": []
+    },
+    {
+        "name": "Arroz Tres Delicias",
+        "type": "main",
+        "description": "Sabroso arroz frito con huevo, verduras y jamón, el clásico de la cocina asiática.",
+        "price": 5.5,
+        "preparationTime": 10,
+        "allergens": [],
+        "imageFilename": "fried-rice.jpg",
+        "ingredients": []
+    },
+    {
+        "name": "Tallarines udon con gambas",
+        "type": "main",
+        "description": "Fideos udon con gambas y verduras salteadas.",
+        "price": 8.75,
+        "preparationTime": 12,
+        "allergens": [],
+        "imageFilename": "shrimp-udon.webp",
+        "ingredients": []
+    },
+    {
+        "name": "Tofu a la cazuela",
+        "type": "main",
+        "description": "Tofu tierno con hortalizas salteadas y un toque de especias asiáticas.",
+        "price": 9.25,
+        "preparationTime": 15,
+        "allergens": [],
+        "imageFilename": "tofu-casserole.webp",
+        "ingredients": []
+    },
+    {
+        "name": "Langostinos fritos imperiales",
+        "type": "main",
+        "description": "Crujientes langostinos rebozados al estilo oriental, servidos con salsa agridulce.",
+        "price": 15.0,
+        "preparationTime": 30,
+        "allergens": [],
+        "imageFilename": "fried-prawns.webp",
+        "ingredients": []
+    },
+    {
+        "name": "Ternera con salsa de ostras",
+        "type": "main",
+        "description": "Delicadas tiras de ternera cocinadas al wok con verduras frescas y una intensa salsa de ostras.",
+        "price": 8.95,
+        "preparationTime": 15,
+        "allergens": [],
+        "imageFilename": "oyster-sauce-beef.jpg",
+        "ingredients": []
+    },
+    {
+        "name": "Pato a la naranja",
+        "type": "main",
+        "description": "Carne de pato tierna y jugosa con una salsa de naranja aromática.",
+        "price": 10.5,
+        "preparationTime": 15,
+        "allergens": [],
+        "imageFilename": "orange-duck.jpg",
+        "ingredients": []
+    },
+    {
+        "name": "Bola de helado",
+        "type": "dessert",
+        "description": "Bola de helado con sabor a elegir.",
+        "price": 3.0,
+        "preparationTime": 0,
+        "allergens": [],
+        "imageFilename": "ice-cream.jpeg",
+        "ingredients": []
+    }
+]
