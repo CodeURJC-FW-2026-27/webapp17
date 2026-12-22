@@ -1,13 +1,11 @@
 import express from 'express';
 import multer from 'multer';
-import {
-    plates, ingredients, getMenuPage, readId, removeImage, uploadsFolder
-} from './menu.js';
+import * as menu from './menuService.js';
 import { allergenFields, categories, categoryLabel } from './choices.js';
 import { validSearch, validateImage, validatePlate, validateText } from './validation.js';
 
 const router = express.Router();
-const uploadImage = multer({ dest: uploadsFolder }).single('image');
+const uploadImage = multer({ dest: menu.uploadsFolder }).single('image');
 
 export default router;
 
@@ -72,22 +70,6 @@ function plateForView(plate) {
     };
 }
 
-async function findPlate(id) {
-    const plateId = readId(id);
-    if (!plateId) {
-        return;
-    }
-    return await plates.findOne({ _id: plateId });
-}
-
-async function findIngredient(plate, id) {
-    const ingredientId = readId(id);
-    if (!ingredientId) {
-        return;
-    }
-    return await ingredients.findOne({ _id: ingredientId, plateId: plate._id });
-}
-
 router.get('/', async (req, res) => {
     const search = req.query.search || '';
     const type = categoryLabel(req.query.type) ? req.query.type : '';
@@ -116,7 +98,7 @@ router.get('/', async (req, res) => {
         filter.type = type;
     }
 
-    const result = await getMenuPage(filter, pageNumber);
+    const result = await menu.getPaginatedMenu(filter, pageNumber);
     const menuPlates = [];
     for (const plate of result.menuPlates) {
         menuPlates.push(plateForView(plate));
@@ -170,12 +152,12 @@ router.get('/plates/new', (req, res) => {
 });
 
 router.get('/plates/:plateId', async (req, res) => {
-    const plate = await findPlate(req.params.plateId);
+    const plate = await menu.findPlate(req.params.plateId);
     if (!plate) {
         return showError(res, 'El plato solicitado no existe.', '/', 404);
     }
 
-    const related = await ingredients.find({ plateId: plate._id }).sort({ _id: 1 }).toArray();
+    const related = await menu.getIngredients(plate);
     for (const ingredient of related) {
         ingredient.url = ingredientUrl(ingredient);
     }
@@ -200,7 +182,7 @@ function selectedAllergens(allergens) {
 }
 
 router.get('/plates/:plateId/edit', async (req, res) => {
-    const plate = await findPlate(req.params.plateId);
+    const plate = await menu.findPlate(req.params.plateId);
     if (!plate) {
         return showError(res, 'El plato solicitado no existe.', '/', 404);
     }
@@ -208,8 +190,8 @@ router.get('/plates/:plateId/edit', async (req, res) => {
 });
 
 router.get('/plates/:plateId/ingredients/:ingredientId/edit', async (req, res) => {
-    const plate = await findPlate(req.params.plateId);
-    const ingredient = plate && await findIngredient(plate, req.params.ingredientId);
+    const plate = await menu.findPlate(req.params.plateId);
+    const ingredient = plate && await menu.findIngredient(plate, req.params.ingredientId);
     if (!ingredient) {
         return showError(res, 'El ingrediente solicitado no existe.', plate ? plateUrl(plate) : '/', 404);
     }
@@ -224,16 +206,16 @@ function sendImage(res, item) {
     if (!item || !item.imageFilename) {
         return showError(res, 'La imagen solicitada no existe.', '/', 404);
     }
-    res.download(uploadsFolder + '/' + item.imageFilename);
+    res.download(menu.uploadsFolder + '/' + item.imageFilename);
 }
 
 router.get('/plates/:plateId/image', async (req, res) => {
-    sendImage(res, await findPlate(req.params.plateId));
+    sendImage(res, await menu.findPlate(req.params.plateId));
 });
 
 router.get('/plates/:plateId/ingredients/:ingredientId/image', async (req, res) => {
-    const plate = await findPlate(req.params.plateId);
-    sendImage(res, plate && await findIngredient(plate, req.params.ingredientId));
+    const plate = await menu.findPlate(req.params.plateId);
+    sendImage(res, plate && await menu.findIngredient(plate, req.params.ingredientId));
 });
 
 function receiveImage(req, res, next) {
@@ -263,44 +245,23 @@ function prepareIngredientForm(req, res, next) {
 async function saveItem(req, res, parent, previous, backUrl) {
     let item;
     try {
-        if (!req.body) {
-            throw new Error('No se han recibido los campos del formulario.');
-        }
-        item = validateText(req.body);
-
-        let collection = plates;
-        const nameFilter = { searchName: item.searchName };
+        item = validateText(req.body || {});
         if (parent) {
-            collection = ingredients;
             item.plateId = parent._id;
-            nameFilter.plateId = parent._id;
         } else {
             validatePlate(req.body, item);
         }
-
-        const duplicate = await collection.findOne(nameFilter);
-        if (duplicate && (!previous || duplicate._id.toString() !== previous._id.toString())) {
+        const currentId = previous ? previous._id.toString() : '';
+        if (await menu.isDuplicate(item.name, parent, currentId)) {
             throw new Error('Ya existe un elemento con ese nombre.');
         }
-
         item.imageFilename = validateImage(req.file, previous?.imageFilename);
-        if (previous) {
-            const result = await collection.updateOne({ _id: previous._id }, { $set: item });
-            if (result.matchedCount === 0) {
-                throw new Error('El elemento ya no existe.');
-            }
-            item._id = previous._id;
-        } else {
-            await collection.insertOne(item);
-        }
+        await menu.storeItem(item, previous);
     } catch (error) {
-        await removeImage(req.file?.filename);
+        await menu.removeImage(req.file?.filename);
         return showError(res, error.message, backUrl, 400);
     }
 
-    if (previous && req.file) {
-        await removeImage(previous.imageFilename);
-    }
     const message = previous ? 'El elemento se ha actualizado.' : 'El elemento se ha creado.';
     showConfirmation(res, message, plateUrl(parent || item), 'Ver el detalle');
 }
@@ -308,32 +269,32 @@ async function saveItem(req, res, parent, previous, backUrl) {
 async function savePlate(req, res) {
     try {
         const editing = !!req.params.plateId;
-        const plate = editing && await findPlate(req.params.plateId);
+        const plate = editing && await menu.findPlate(req.params.plateId);
         if (editing && !plate) {
-            await removeImage(req.file?.filename);
+            await menu.removeImage(req.file?.filename);
             return showError(res, 'El plato solicitado no existe.', '/', 404);
         }
         await saveItem(req, res, undefined, plate, res.locals.formBackUrl);
     } catch (error) {
         console.error(error);
-        await removeImage(req.file?.filename);
+        await menu.removeImage(req.file?.filename);
         showError(res, 'No se ha podido guardar el plato.', res.locals.formBackUrl, 500);
     }
 }
 
 async function saveIngredient(req, res) {
     try {
-        const plate = await findPlate(req.params.plateId);
+        const plate = await menu.findPlate(req.params.plateId);
         const editing = !!req.params.ingredientId;
-        const ingredient = plate && editing && await findIngredient(plate, req.params.ingredientId);
+        const ingredient = plate && editing && await menu.findIngredient(plate, req.params.ingredientId);
         if (!plate || (editing && !ingredient)) {
-            await removeImage(req.file?.filename);
+            await menu.removeImage(req.file?.filename);
             return showError(res, 'El plato o ingrediente solicitado no existe.', plate ? plateUrl(plate) : '/', 404);
         }
         await saveItem(req, res, plate, ingredient, res.locals.formBackUrl);
     } catch (error) {
         console.error(error);
-        await removeImage(req.file?.filename);
+        await menu.removeImage(req.file?.filename);
         showError(res, 'No se ha podido guardar el ingrediente.', res.locals.formBackUrl, 500);
     }
 }
@@ -345,40 +306,29 @@ router.post('/plates/:plateId/ingredients/new', prepareIngredientForm, receiveIm
 
 router.post('/plates/:plateId/delete', async (req, res) => {
     try {
-        const plate = await findPlate(req.params.plateId);
-        if (!plate) {
+        const plate = await menu.findPlate(req.params.plateId);
+        if (!plate || !await menu.deletePlate(plate)) {
             return showError(res, 'El plato solicitado no existe.', '/', 404);
         }
-        const related = await ingredients.find({ plateId: plate._id }).toArray();
-        await plates.deleteOne({ _id: plate._id });
-        await ingredients.deleteMany({ plateId: plate._id });
-        for (const ingredient of related) {
-            await removeImage(ingredient.imageFilename);
-        }
-        await removeImage(plate.imageFilename);
+        showConfirmation(res, 'El plato se ha borrado.', '/', 'Volver a la pagina principal');
     } catch (error) {
         console.error(error);
-        return showError(res, 'No se ha podido completar el borrado del plato.', '/', 500);
+        showError(res, 'No se ha podido completar el borrado del plato.', '/', 500);
     }
-
-    showConfirmation(res, 'El plato se ha borrado.', '/', 'Volver a la página principal');
 });
 
 router.post('/plates/:plateId/ingredients/:ingredientId/delete', async (req, res) => {
     let backUrl = '/';
     try {
-        const plate = await findPlate(req.params.plateId);
-        const ingredient = plate && await findIngredient(plate, req.params.ingredientId);
+        const plate = await menu.findPlate(req.params.plateId);
+        const item = plate && await menu.findIngredient(plate, req.params.ingredientId);
         backUrl = plate ? plateUrl(plate) : '/';
-        if (!ingredient) {
+        if (!item || !await menu.deleteIngredient(item)) {
             return showError(res, 'El ingrediente solicitado no existe.', backUrl, 404);
         }
-        await ingredients.deleteOne({ _id: ingredient._id, plateId: plate._id });
-        await removeImage(ingredient.imageFilename);
+        showConfirmation(res, 'El ingrediente se ha borrado.', backUrl, 'Ver el detalle');
     } catch (error) {
         console.error(error);
-        return showError(res, 'No se ha podido completar el borrado del ingrediente.', backUrl, 500);
+        showError(res, 'No se ha podido completar el borrado del ingrediente.', backUrl, 500);
     }
-
-    showConfirmation(res, 'El ingrediente se ha borrado.', backUrl, 'Ver el detalle');
 });

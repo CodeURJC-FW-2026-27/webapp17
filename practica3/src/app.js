@@ -1,7 +1,7 @@
 import express from 'express';
 import mustacheExpress from 'mustache-express';
 import router, { showError } from './router.js';
-import { loadDemoData } from './menu.js';
+import { loadDemoData } from './menuService.js';
 
 const app = express();
 app.use(express.static('./public'));
